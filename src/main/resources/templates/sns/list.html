@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>投稿案一覧</title>
+</head>
+<body>
+    <h1>投稿案一覧</h1>
+
+    <p>
+        <a href="/sns/new">新しく投稿案を作成する</a>
+    </p>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>曲名</th>
+            <th>媒体</th>
+            <th>推しメンバー</th>
+            <th>タイトル案</th>
+            <th>作成日時</th>
+        </tr>
+
+        <tr th:each="post : ${posts}">
+            <td th:text="${post.id}"></td>
+            <td th:text="${post.songTitle}"></td>
+            <td th:text="${post.platform}"></td>
+            <td th:text="${post.featuredMember}"></td>
+            <td th:text="${post.generatedTitle}"></td>
+            <td th:text="${post.createdAt}"></td>
+        </tr>
+    </table>
+
+    <p>
+        <a href="/">トップへ戻る</a>
+    </p>
+</body>
+</html>

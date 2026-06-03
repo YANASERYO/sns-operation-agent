@@ -1,12 +1,22 @@
 package com.yanase.snsagent.service;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import com.yanase.snsagent.dto.SnsPostRequest;
 import com.yanase.snsagent.dto.SnsPostResponse;
+import com.yanase.snsagent.entity.SnsPost;
+import com.yanase.snsagent.repository.SnsPostRepository;
 
 @Service
 public class SnsAgentService {
+
+    private final SnsPostRepository snsPostRepository;
+
+    public SnsAgentService(SnsPostRepository snsPostRepository) {
+        this.snsPostRepository = snsPostRepository;
+    }
 
     public SnsPostResponse generatePost(SnsPostRequest request) {
 
@@ -38,6 +48,27 @@ public class SnsAgentService {
                 + "3枚目：「フル版もチェック」"
         );
 
+        SnsPost snsPost = new SnsPost();
+        snsPost.setSongTitle(request.getSongTitle());
+        snsPost.setVideoContent(request.getVideoContent());
+        snsPost.setPurpose(request.getPurpose());
+        snsPost.setMood(request.getMood());
+        snsPost.setFeaturedMember(request.getFeaturedMember());
+        snsPost.setPlatform(request.getPlatform());
+
+        snsPost.setGeneratedCaption(response.getCaption());
+        snsPost.setGeneratedTitle(response.getTitle());
+        snsPost.setGeneratedFixedComment(response.getFixedComment());
+        snsPost.setGeneratedHashtags(response.getHashtags());
+        snsPost.setGeneratedStoryIdea(response.getStoryIdea());
+
+        snsPostRepository.save(snsPost);
+
         return response;
+        
+        
+    }
+    public List<SnsPost> findAllPosts() {
+        return snsPostRepository.findAllByOrderByCreatedAtDesc();
     }
 }
