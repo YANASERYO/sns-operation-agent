@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import com.yanase.snsagent.dto.SnsPostRequest;
@@ -46,5 +47,14 @@ public class SnsPostController {
         model.addAttribute("posts", posts);
 
         return "sns/list";
+    }
+    @GetMapping("/sns/{id}")
+    public String detail(@PathVariable Long id, Model model) {
+
+        SnsPost post = snsAgentService.findPostById(id);
+
+        model.addAttribute("post", post);
+
+        return "sns/detail";
     }
 }

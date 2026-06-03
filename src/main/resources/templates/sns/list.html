@@ -19,6 +19,7 @@
             <th>推しメンバー</th>
             <th>タイトル案</th>
             <th>作成日時</th>
+			<th>詳細</th>
         </tr>
 
         <tr th:each="post : ${posts}">
@@ -28,6 +29,9 @@
             <td th:text="${post.featuredMember}"></td>
             <td th:text="${post.generatedTitle}"></td>
             <td th:text="${post.createdAt}"></td>
+			<td>
+			    <a th:href="@{/sns/{id}(id=${post.id})}">詳細を見る</a>
+			</td>
         </tr>
     </table>
 

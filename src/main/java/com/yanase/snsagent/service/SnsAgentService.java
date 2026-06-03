@@ -71,4 +71,8 @@ public class SnsAgentService {
     public List<SnsPost> findAllPosts() {
         return snsPostRepository.findAllByOrderByCreatedAtDesc();
     }
+    public SnsPost findPostById(Long id) {
+        return snsPostRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("投稿が見つかりません: " + id));
+    }
 }
