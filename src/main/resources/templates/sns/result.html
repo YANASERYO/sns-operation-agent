@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>投稿案結果</title>
+</head>
+<body>
+    <h1>投稿案結果</h1>
+
+    <h2>入力内容</h2>
+    <p><strong>曲名：</strong><span th:text="${request.songTitle}"></span></p>
+    <p><strong>媒体：</strong><span th:text="${request.platform}"></span></p>
+    <p><strong>推したいメンバー：</strong><span th:text="${request.featuredMember}"></span></p>
+
+    <hr>
+
+    <h2>Instagram投稿文</h2>
+    <pre th:text="${response.caption}"></pre>
+
+    <h2>YouTube Shortsタイトル案</h2>
+    <pre th:text="${response.title}"></pre>
+
+    <h2>固定コメント</h2>
+    <pre th:text="${response.fixedComment}"></pre>
+
+    <h2>ハッシュタグ</h2>
+    <pre th:text="${response.hashtags}"></pre>
+
+    <h2>ストーリーズ案</h2>
+    <pre th:text="${response.storyIdea}"></pre>
+
+    <p>
+        <a href="/sns/new">もう一度作成する</a>
+    </p>
+
+    <p>
+        <a href="/">トップへ戻る</a>
+    </p>
+</body>
+</html>
